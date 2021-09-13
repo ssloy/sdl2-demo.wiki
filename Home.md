@@ -35,8 +35,81 @@ int main() {
 }
 ```
 
+# Step 2: FPS counter
+`sprite.h`
+
+```cpp
+struct Sprite {
+    Sprite(SDL_Renderer *renderer, const std::string filename, const int width) : width(width) {
+        SDL_Surface *surface = SDL_LoadBMP(filename.c_str());
+        if (!surface) {
+            std::cerr << "Error in SDL_LoadBMP: " << SDL_GetError() << std::endl;
+            return;
+        }
+        if (surface->w%width || !surface->w/width) {
+            std::cerr << "Incorrect sprite size" << std::endl;
+            return;
+        }
+        height  = surface->h;
+        nframes = surface->w/width;
+        texture = SDL_CreateTextureFromSurface(renderer, surface);
+        SDL_FreeSurface(surface);
+    }
+
+    SDL_Rect rect(const int idx) const { // choose the right texture
+        return { idx*width, 0, width, height };
+    }
+
+    ~Sprite() {
+        if (texture) SDL_DestroyTexture(texture);
+    }
+
+    SDL_Texture *texture = nullptr; // well duh
+    int width   = 0; // single sprite width (texture width = width * nframes)
+    int height  = 0; // sprite height
+    int nframes = 0; // number of frames in the animation sequence
+};
+```
+
+`fps_counter.h`
+```cpp
+using Clock = std::chrono::high_resolution_clock;
+using TimeStamp = std::chrono::time_point<Clock>;
+
+#include "sprite.h"
+
+struct FPS_Counter {
+    FPS_Counter(SDL_Renderer *renderer) :
+        numbers(renderer, std::string(RESOURCES_DIR) + "numbers.bmp", 24),
+        renderer(renderer) {
+    }
+
+    void draw() {
+        cnt1++;
+        double dt = std::chrono::duration<double>(Clock::now() - timestamp).count();
+        if (dt>=.3) { // every 300 ms update current FPS reading
+            cnt2 = cnt1/dt;
+            cnt1 = 0;
+            timestamp  = Clock::now();
+        }
+        std::string str = std::to_string(cnt2); // extract individual digits
+        SDL_Rect dst = {4, 16, numbers.width, numbers.height};
+        for (const char c : str) { // iterate through the digits
+            SDL_Rect src = numbers.rect(c-'0');
+            SDL_RenderCopy(renderer, numbers.texture, &src, &dst); // draw current digit
+            dst.x += numbers.width + 4;
+        }
+    }
+
+    int cnt1 = 0, cnt2 = 0;
+    Sprite numbers;
+    SDL_Renderer *renderer;   // draw here
+    TimeStamp timestamp = Clock::now();
+};
+```
 
 
+![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/numbers.png)
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/2.gif)
 
