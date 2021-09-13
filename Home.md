@@ -49,13 +49,12 @@ struct Sprite {
             std::cerr << "Error in SDL_LoadBMP: " << SDL_GetError() << std::endl;
             return;
         }
-        if (surface->w%width || !surface->w/width) {
+        if (!(surface->w%width) && surface->w/width) { // image width must be a multiple of sprite width
+            height  = surface->h;
+            nframes = surface->w/width;
+            texture = SDL_CreateTextureFromSurface(renderer, surface);
+        } else
             std::cerr << "Incorrect sprite size" << std::endl;
-            return;
-        }
-        height  = surface->h;
-        nframes = surface->w/width;
-        texture = SDL_CreateTextureFromSurface(renderer, surface);
         SDL_FreeSurface(surface);
     }
 
