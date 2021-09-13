@@ -36,6 +36,9 @@ int main() {
 ```
 
 # Step 2: FPS counter
+![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/numbers.png)
+
+
 `sprite.h`
 
 ```cpp
@@ -109,8 +112,6 @@ struct FPS_Counter {
 ```
 `fps_counter.draw();` inside main loop `while(1) { ... }`.
 
-
-![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/numbers.png)
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/2.gif)
 
