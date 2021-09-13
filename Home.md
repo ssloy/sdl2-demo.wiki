@@ -114,24 +114,26 @@ struct FPS_Counter {
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/2.gif)
 
+# Step 3: calm down with the FPS
+
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/3.gif)
 
-# Environment
+# Step 4: draw the environment
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/ground.png)
 
 <img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/4.png" width="640"/>
 
-# Character animation
+# Step 5: character animation
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/walk.png)
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/5.gif)
 
-# Keyboard handling and collision detection
+# Step 6: keyboard handling and collision detection
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/6.gif)
 
-# Gravity
+# Step 7: add gravity!
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/7.gif)
 
