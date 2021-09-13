@@ -107,6 +107,8 @@ struct FPS_Counter {
     TimeStamp timestamp = Clock::now();
 };
 ```
+`fps_counter.draw();` inside main loop `while(1) { ... }`.
+
 
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/numbers.png)
