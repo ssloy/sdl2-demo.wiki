@@ -110,7 +110,6 @@ struct FPS_Counter {
 `fps_counter.draw();` inside main loop `while(1) { ... }`.
 
 
-
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/numbers.png)
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/2.gif)
@@ -123,14 +122,20 @@ struct FPS_Counter {
 
 <img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/4.png" width="640"/>
 
-# Character
+# Character animation
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/walk.png)
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/5.gif)
 
+# Keyboard handling and collision detection
+
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/6.gif)
 
+# Gravity
+
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/7.gif)
+
+# Final touches
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/capture.gif)
 
