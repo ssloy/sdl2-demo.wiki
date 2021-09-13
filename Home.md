@@ -117,7 +117,14 @@ struct FPS_Counter {
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/3.gif)
 
+# Environment
+
+![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/ground.png)
+
 <img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/4.png" width="640"/>
+
+# Character
+![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/walk.png)
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/5.gif)
 
