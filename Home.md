@@ -205,7 +205,7 @@ I created a `Map` structure, which is used as follows in the main loop:
     }
 ```
 
-Сама структура определена следующим образом:
+The struct is defined as follows:
 ```cpp
 struct Map {
     Map(SDL_Renderer *renderer) : renderer(renderer), textures(renderer, "ground.bmp", 128) {
@@ -258,18 +258,18 @@ struct Map {
                                          "1234012345052500";
 };
 ```
-Самое главное тут - массив `level`, который определяет, какой клетке соответствует какая текстура. В методе `.draw()` я прохожу по всем клеткам уровня, и для каждой незанятой отрисовываю соответствующий спрайт. Вспомогательные методы `is_empty(i, j)` и `get(i, j)` позволяют определить, пуста ли клетка с индексами `i, j`, и понять номер спрайта. Ну а в конструкторе я просто подтягиваю соответствующий .bmp файл и определяю размер клетки в пикселях экрана.
+The most important thing here is the `level` array, that determines which cell corresponds to which texture. In the `.draw()` method, I iterate over all cells, and for each unoccupied one, I draw the corresponding sprite. The auxiliary methods `is_empty(i, j)` and `get(i, j)` let me determine if a cell indiced by `i, j` is empty, and retrieve the sprite number. In the constructor, I just load the corresponding .bmp file and determine the size of the cell in screen pixels.
 
-# Шаг пятый: персонаж и его анимация
-Осталось совсем немного: непосредственно персонаж. Давайте для начала научимся показывать анимации. Я взял карандаш и нарисовал последовательность кадров, которая показывает идущего человечка:
+# Step 5: the character and his animation
+There's not much left: the character himself. First, let's learn how to show animations. I took a pencil and drew a sequence of frames that shows a walking character:
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/walk.png)
 
-Я хочу получить вот такой результат (коммит брать [тут](https://github.com/ssloy/sdl2-demo/commit/5067bbee5df83bd4fd08afeab029d0fe84f6627a)):
+I want to get a result like this (commit to [here](https://github.com/ssloy/sdl2-demo/commit/5067bbee5df83bd4fd08afeab029d0fe84f6627a)):
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/5.gif)
 
-Не бейте меня больно за кривые рисунки, я программист, а не художник! Как же нам их показать на экране? Для начала давайте опишем структуру, которая будет ответственна за анимации:
+Don't insult me for crooked drawings, I'm a programmer, not an artist! So how do we show them on the screen? First, let's describe the struct that will be responsible for the animations:
 ```cpp
 struct Animation : public Sprite {
     Animation(SDL_Renderer *renderer, const std::string filename, const int width, const double duration, const bool repeat) :
@@ -294,10 +294,9 @@ struct Animation : public Sprite {
     const bool repeat = false; // should we repeat the animation?
 };
 ```
-Анимация не особо отличается от простых спрайтов, поэтому я её и унаследовал от структуры `Sprite`. У неё два дополнительных члена: время проигрывания анимации и булевская переменная, которая говорит, нужно ли играть анимацию в цикле. Конструктор просто наследуется от конструктора `Sprite`, а дополнительные методы позволяют узнать, закончилось ли проигрывание (`animation_ended(timestamp)`), и получить текущий кадр анимации (`frame(timestamp)` + `rect(timestamp)`).
+The animation struct is not much different from simple sprites, so I inherited it from the `Sprite` structure. It has two extra members: animation play time and a boolean value that tells if you want to play the animation in a loop. The constructor is simply inherited from the `Sprite` constructor, and the additional methods let you know if the playback is over (`animation_ended(timestamp)`), and get the current frame of the animation (`frame(timestamp)` + `rect(timestamp)`).
 
-Теперь осталось описать персонажа:
-
+Now it remains to describe the character:
 ```cpp
 struct Player {
     enum States {
@@ -334,9 +333,9 @@ struct Player {
 };
 ```
 
-Я сразу сделал заготовку под то, что у персонажа будет несколько характерных состояний (ходьба, прыжок, падение). Положение игрока на экране я задаю переменными `x` и `y`, они соответствют середине подошвы. Направление лево/право задаётся булевской переменной `backwards`, а переменная `timestamp` задаёт метку времени начала проигрывания анимации.
+I have prepare a terrain for the fact that the character will have several distinctive states (walking, jumping, falling). I set the player's position on the screen with the variables `x` and `y`, they correspond to the balls of the feet. The left/right direction is given by the boolean value `backwards`, and the variable `timestamp` tracks the animation has started playing.
 
-Использование этой структуры пока что идентично использованию карты и счётчика fps:
+Usage of this structure is identical to using the map and fps counter:
 ```cpp
     Player player(renderer);
     while (1) { // main game loop
@@ -348,12 +347,12 @@ struct Player {
     }
 ```
 
-# Шаг шестой: опрос клавиатуры и обработка столкновений
-А теперь давайте научимся опрашивать клавиатуру и обрабатывать столкновения с картой ([вот коммит](https://github.com/ssloy/sdl2-demo/commit/dcce2dff5b8435d18ae85c07b0ee50f3a1c058d9)). Я хочу получить вот такой результат:
+# Step 6: keyboard polling and collision handling
+Now let's learn how to poll the keyboard and handle collisions with the map ([here's the commit](https://github.com/ssloy/sdl2-demo/commit/dcce2dff5b8435d18ae85c07b0ee50f3a1c058d9)). I want to get a result like this:
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/6.gif)
 
-Для обработки клавиатуры я добавил функцию `handle_keyboard()`, которая вызывает функцию смены состояния `set_state()` в зависимости от того, какие курсорные стрелки нажаты:
+To handle the keyboard, I added a function `handle_keyboard()` which calls `set_state()` depending on which cursor arrows are pressed:
 ```cpp
     void handle_keyboard() {
         const Uint8 *kbstate = SDL_GetKeyboardState(NULL);
@@ -375,7 +374,7 @@ struct Player {
     }
 ```
 
-Для изменения положения на экране я вызываю функцию `update_state`, которая и занимается тем, что изменяет переменную состояния `x`:
+To change the position on the screen I call the function `update_state`, which does this by changing the state variable `x`:
 ```cpp
     void update_state(const double dt, const Map &map) {
         x += dt*vx; // candidate coordinates prior to collision detection
@@ -386,10 +385,10 @@ struct Player {
         }
     }
 ```
-Для начала я считаю координату на следующем шаге: `x = x + dt*vx`, а затем проверяю, не попадает ли эта координата в заполненную клетку карты. Если такое случается, то я останавливаю персонажа, и обновляю `x` таким образом, чтобы она оказалась на границе заполненной клетки.
+First of all, I update the coordinate: `x += dt*vx`, and then I check if this coordinate falls into a non-empty cell of the map. If it does, I stop the character, and update the `x` so that it's on the edge of the non-empty cell.
 
-# Шаг седьмой: сила тяжести!
-Сила тяжести добавляется элементарно, мы выписываем абсолютно такое же поведение и для вертикальной координаты, лишь добавив ещё и увеличение вертикальной скорости `vy += dt*300`, где 300 - это ускорение свободного падения в 300 пикселей в секунду за секунду.
+# Step 7: gravity!
+Gravity is really easy to add, the behavior for y coordinate is identical to the behavior of x with one exception: we need to update the vertical speed `vy += dt*300`, where 300 is the free fall acceleration of 300 pixels per second per second.
 ```cpp
     void update_state(const double dt, const Map &map) {
         [...]
@@ -398,19 +397,20 @@ struct Player {
         [...]
     }
 ```
-Обработку столкновения по вертикали даже описывать не буду, она ничем не отличается от горизонтали, коммит [брать тут](https://github.com/ssloy/sdl2-demo/commit/fad74977cdc12ad09f6f7ed3f7d846efe564d666), ну а вот и результат:
+I won't even describe the vertical collision handling, it's no different from the horizontal one, [take the commit here](https://github.com/ssloy/sdl2-demo/commit/fad74977cdc12ad09f6f7ed3f7d846efe564d666), and here's the result:
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/7.gif)
 
-# Последние штрихи
+# Final touches
 
-Единственное, что осталось добавить нашу заготовку - это обработку прыжков. Это делается заданием начальных скоростей `vx` и `vy` в зависимости от комбинации курсорных клавиш. Чисто по приколу у меня есть прыжки в высоту и прыжки в длину:
+The only thing left to add to our masterpiece is jump handling. This is done by setting the initial speeds `vx` and `vy` depending on the combination of cursor keys. Just for fun, I have high jumps and long jumps:
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/capture.gif)
 
-# Заключение
-Ну вот, собственно, и всё. Как я и обещал, игры как таковой у меня нет, но есть играбельная демка всего из 296 строк кода.
+# Conclusion
+Well, that's pretty much it. As promised, I have delivered a playable demo under 300 lines of code.
 
-Моей задачей было лишь объяснить основные принципы построения примитивного платформера, и мне очень любопытно будет посмотреть, что выдадут мои студенты в этом году. Любые комментарии и идеи приветствуются, как по улучшению этого кода, так и по поводу того, что можно сделать ещё.
+My goal was to explain the basics of the primitive platformer, and I am very curious to see what my students will come up with this year. 
 
+Do not forget to check out [wiki pages of my tiny* repositories](https://github.com/ssloy).
 Have fun!
