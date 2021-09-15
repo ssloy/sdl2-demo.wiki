@@ -408,9 +408,7 @@ The only thing left to add to our masterpiece is jump handling. This is done by 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/capture.gif)
 
 # Conclusion
-Well, that's pretty much it. As promised, I have delivered a playable demo under 300 lines of code.
-
-My goal was to explain the basics of the primitive platformer, and I am very curious to see what my students will come up with this year. 
+Well, that's pretty much it. As promised, I have delivered a playable demo under 300 lines of code. My goal was to explain the basics of the primitive platformer, and I am very curious to see what my students will come up with this year. 
 
 Do not forget to check out [wiki pages of my tiny* repositories](https://github.com/ssloy).
 Have fun!
