@@ -1,27 +1,28 @@
-Этот текст предназначен для тех, кто только осваивает программирование. Я читаю лекции по C++ на первом курсе местного университета, и в качестве практикума предлагаю запрограммировать любую игру (не выношу проектов типа "софт бронирования книг в местной библиотеке"). Соответственно, чтобы помочь начинающим, я сделал некоторое количество заготовок, с которых можно стартовать свой проект. Например, заготовку олдскульного 3д шутера в 486 строк C++ [я уже описывал](https://habr.com/ru/post/439698/), а [вот тут](https://www.youtube.com/watch?v=Ekomnk1eNFU) можно посмотреть, что из неё сделали первокурсники.
+This text is intended for those who are just started programming. I teach initiation to C/C++ in my local university, and as a practicum I offer to program any game (I can't stand projects like "software for booking CDs in the local library"). Accordingly, to help beginners, I made some blanks from which you can start your project. To give an example, [here is](https://github.com/ssloy/tinyraycaster/wiki) the blank of an old-school FPS in 486 lines of C++ , and [here](https://www.youtube.com/watch?v=Ekomnk1eNFU) you can see what the freshmen made of it.
 
-В этот раз всё будет ещё проще, я хочу сделать заготовку под простейший платформер, вот так выглядит результат:
+This time it will be even simpler, I want to make a blank for a simple platformer game, this is what the result looks like:
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/capture.gif)
 
-На данный момент [проект](https://github.com/ssloy/sdl2-demo) содержит менее трёхсот строчек цпп:
+At the moment of this writing, [the repo](https://github.com/ssloy/sdl2-demo) contains less than 300 loc:
 ```sh
 ssloy@khronos:~/sdl2-demo/src$ cat *.cpp *.h | wc -l
 296
 ```
-Мой опыт показывает, что просто выложить код заготовки недостаточно. Нужно детально описать, как именно я пришёл к такому коду, ведь самый главный навык программиста - это суметь разбить сложную задачу на некоторое количество более простых подзадач, каждая из которых решается легко.
 
-Итак, поехали!
+My experience shows that just laying out the code is not enough. It is necessary to describe in detail how I arrived at this code, because the most important skill of a programmer is to be able to break down a complex problem into a number of simpler subtasks, each of which is easily solved.
 
-# Шаг первый: компилируем проект и открываем окно
-Я ничего не знаю про оконные библиотеки, поэтому выбрал первую попавшуюся, а именно SDL. Первый шаг - самый сложный. Нужно суметь скомпилировать пустой проект, и слинковаться с выбранной библиотекой. Самая первая задача - открыть пустое окно, и отработать событие его закрытия. [Вот тут](https://github.com/ssloy/sdl2-demo/tree/b2c45dd6fa1dae0b2f17406cde0dd5be436d9d6d) можно найти соответствующий коммит:
+So, let's go!
+
+# Step 1: Compile the project and open the window
+I don't know anything about GUI libraries, so I chose the first one I could find, the SDL. The first step is the most difficult. You need to be able to compile an empty project, and link to the selected library. The first task is to open an empty window, and handle the event of closing it. [Here](https://github.com/ssloy/sdl2-demo/tree/b2c45dd6fa1dae0b2f17406cde0dd5be436d9d6d) you can find the corresponding commit:
 
 <img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/1.png" width="640"/>
 
-Изначально я хотел сделать черновой репозиторий, и потом почистить историю, убрать детские баги, сделать красивый "один коммит на одну фичу", но тут случился анекдот: только я создал репозиторий, как он был немедленно форкнут парой человек, один из которых мне к тому же прислал пулл реквест 😳. Соответственно, чистить историю, не сломав их репы, я уже не могу. Издержки двух с половиной тысяч фолловеров на гитхабе 🤓. Таким образом, у меня честный репозиторий без прикрас.
+Initially I wanted to make a draft repository, and then clean up the history, remove stupid bugs, make a nice "one commit per feature", but then a thing happened: as soon as I created the repository, it was immediately forked by a couple of people, one of whom also sent me a pull request 😳. Accordingly, I can no longer purge the story without breaking their repos. This is the cost of the fame (I have 2.4k followers on the github 🤓). Thus, I lay the repo as it is.
 
-Сборочный файл CMakeLists.txt лучше [взять из последней версии](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/CMakeLists.txt), он линкуется с SDL2, если найдёт его в системе, а в противном случае подтягивает его исходники, и компилирует его сам. Должно работать без сучка-задоринки как под линухом, так и под виндой.
+The CMakeLists.txt assembly file is better taken from [the latest version](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/CMakeLists.txt), it links to SDL2 if it finds it in the system, otherwise it pulls up the sources, and compiles it itself. 
 
-Вот так выглядит код, открывающий пустое окно:
+To open an empty window, this is what the code looks like:
 ```cpp
 #include <iostream>
 #define SDL_MAIN_HANDLED
