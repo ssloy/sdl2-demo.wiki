@@ -1,4 +1,4 @@
-This text is intended for those who are just started programming. I teach initiation to C/C++ in my local university, and as a practicum I offer to program any game (I can't stand projects like "software for booking CDs in the local library"). Accordingly, to help beginners, I made some blanks from which you can start your project. To give an example, [here is](https://github.com/ssloy/tinyraycaster/wiki) the blank of an old-school FPS in 486 lines of C++ , and [here](https://www.youtube.com/watch?v=Ekomnk1eNFU) you can see what the freshmen made of it.
+This text is intended for those who are just started programming. I teach initiation to C/C++ at my local university, and as a practicum I offer to program any game (I can't stand projects like "software for booking CDs in the local library"). Accordingly, to help beginners, I made some blanks from which you can start your project. To give an example, [here is](https://github.com/ssloy/tinyraycaster/wiki) the blank of an old-school FPS in 486 lines of C++ , and [here](https://www.youtube.com/watch?v=Ekomnk1eNFU) you can see what freshmen made of it.
 
 This time it will be even simpler, I want to make a blank for a simple platformer game, this is what the result looks like:
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/capture.gif)
@@ -14,11 +14,11 @@ My experience shows that just laying out the code is not enough. It is necessary
 So, let's go!
 
 # Step 1: Compile the project and open the window
-I don't know anything about GUI libraries, so I chose the first one I could find, the SDL. The first step is the most difficult. You need to be able to compile an empty project, and link to the selected library. The first task is to open an empty window, and handle the event of closing it. [Here](https://github.com/ssloy/sdl2-demo/tree/b2c45dd6fa1dae0b2f17406cde0dd5be436d9d6d) you can find the corresponding commit:
+I know nothing about GUI libraries, so I chose the first one I could find, the SDL. The first step is the most difficult. You need to be able to compile an empty project, and link to the selected library. The first task is to open an empty window, and handle the event of closing it. [Here](https://github.com/ssloy/sdl2-demo/tree/b2c45dd6fa1dae0b2f17406cde0dd5be436d9d6d) you can find the corresponding commit:
 
 <img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/1.png" width="640"/>
 
-Initially I wanted to make a draft repository, and then clean up the history, remove stupid bugs, make a nice "one commit per feature", but then a thing happened: as soon as I created the repository, it was immediately forked by a couple of people, one of whom also sent me a pull request 😳. Accordingly, I can no longer purge the story without breaking their repos. This is the cost of the fame (I have 2.4k followers on the github 🤓). Thus, I lay the repo as it is.
+Initially I wanted to make a draft repository, and then clean up the history, remove stupid bugs, make a nice "one commit per feature", but then a thing happened: as soon as I created the repository, it was immediately forked by a couple of people, one of whom also sent me a pull request 😳. Accordingly, I can no longer purge the story without breaking their repos. This is the cost of the fame (I have 2.4k followers on the github 🤓). Therefore, I lay the repo as it is.
 
 The CMakeLists.txt assembly file is better taken from [the latest version](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/CMakeLists.txt), it links to SDL2 if it finds it in the system, otherwise it pulls up the sources, and compiles it itself. 
 
@@ -62,23 +62,21 @@ int main() {
     return 0;
 }
 ```
+Actually, there's nothing supernatural there: we initialize the SDL, create a window with the rendering area and run the main game loop. At the event of closing the window or pressing escape we exit the loop and clear the memory. Piece of cake.
 
-Собственно, там ничего сверхъестественного: мы инициализируем SDL, создаём окно с зоной рендера и запускаем основной цикл игры. По событию закрытия окна или по нажатию эскейпа выходим из цикла и чистим память. Piece of cake.
-
-# Шаг второй: счётчик fps
-На втором этапе я решил отобразить количество перерисовок экрана в секунду, хочу увидеть вот такой результат (не пугайтесь сорока тысяч fps, всё же мы ничего не делаем в основном цикле!):
+# Step 2: fps counter
+In the second step I decided to display the number of screen refreshes per second, I want to see a result like this (don't be scared by 40k fps, we're not doing a thing in the main loop after all!)
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/2.gif)
 
-Для этого нам нужно две вещи:
-* научиться считать количество перерисовок экрана в секунду
-* научиться его отображать на экране
+For this we need two things:
+* learn how to count the number of screen redraws per second
+* learn how to display it on the screen
 
-Давайте начнём с отрисовки счётчика. Сперва я хотел рендерить текст при помощи библиотеки SDL_ttf, но потом выяснилось, что она тянет за собой ещё и другие зависимости, и мне стало лень автоматически собирать ещё и их, если они не установлены в системе. Поэтому я решил сделать существенно тупее: я нарисовал десять цифр размера 24x30 пикселей, и упаковал их в один .bmp файл размера 240 x 30 пикселей:
+Let's start by rendering the counter. At first I wanted to render the text with aid of SDL_ttf library, but then I found out that it pulls other dependencies and I got lazy to make build scripts if they aren't already installed. So I decided to do something much dumber: I drew ten digits of size 24x30 pixels, and packed them into one .bmp file of size 240x30 pixels:
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/numbers.png)
 
-Всё едино мне нужно будет уметь работать со спрайтами, так почему бы не использовать эту же технику для отрисовки счётчика? Итак, вот структура для работы со спрайтами:
-
+In any case I need to be able to work with sprites, so why not use the same technique to draw the counter? So here's the struct for handling sprites:
 ```cpp
 struct Sprite {
     Sprite(SDL_Renderer *renderer, const std::string filename, const int width) : width(width) {
@@ -110,11 +108,9 @@ struct Sprite {
     int nframes = 0; // number of frames in the animation sequence
 };
 ```
+In the object state variables we have a pointer to the texture itself, the width of one sprite, the height of the sprite, and the number of sprites in the texture. The constructor simply loads the .bmp file and checks that its dimensions are as expected. And the method `rect(idx)` allows you to select a sprite with the index `idx` for its subsequent rendering in the rendering area.
 
-В переменных состояния объекта у нас указатель на непосредственно текстуру, ширина одного спрайта, высота спрайта, и количество спрайтов в текстуре. Конструктор просто подтягивает .bmp файл и проверяет, что его размеры совпадают с ожидаемым. Ну а метод `rect(idx)` позволяет выбрать спрайт с индексом `idx` для последующей его орисовке в зоне рендера.
-
-
-А теперь давайте поговорим про счётчик. Я создал структуру под названием `FPS_Counter`, и просто вызываю её метод `.draw()` внутри основного цикла:
+Now let's talk about the counter. I created a struct called `FPS_Counter`, and I simply call its method `.draw()` inside the main loop:
 ```cpp
 void main_loop(SDL_Renderer *renderer) {
     FPS_Counter fps_counter(renderer);
@@ -126,7 +122,7 @@ void main_loop(SDL_Renderer *renderer) {
     }
 }
 ```
-Метод `.draw()` ведёт подсчёт вызовов, и отрисовывает счётчик, используя подгруженные спрайты с цифрами. Давайте внимательно посмотрим на эту структуру. Основая идея - измерять количество вызовов `.draw()` раз в некоторое время (у меня триста миллисекунд). Соответственно, у меня есть два инта - `fps_prev` хранит последнее измеренное значение fps, а `fps_cur` это текущий счётчик. Ещё нужно хранить временную метку `timestamp` для отслеживания этих самых трёхсот миллисекунд. Вот так выглядит полный код структуры:
+The `.draw()` method counts the calls, and draws (well duh) the counter using the sprites with digits. Let's take a closer look at this struct. The basic idea is to measure the number of calls to `.draw()` from time to time, say every 300ms. Accordingly, I have two ints - `fps_prev` stores the last measured fps value, and `fps_cur` is the current counter. I also need to store a `timestamp` to keep track of those 300ms. This is what the full code of the structure looks like:
 
 ```cpp
 struct FPS_Counter {
@@ -157,13 +153,10 @@ struct FPS_Counter {
 ```
 `fps_counter.draw();` inside main loop `while(1) { ... }`.
 
+[Here](https://github.com/ssloy/sdl2-demo/commit/46479b98dbd27f20c33c4fbd23802ce581a7c67b) you can see a commit with working code.
 
-[Вот тут](https://github.com/ssloy/sdl2-demo/commit/46479b98dbd27f20c33c4fbd23802ce581a7c67b) можно посмотреть коммит с рабочим кодом.
-
-
-
-# Шаг третий: сорок тысяч fps это многовато, давайте поменьше
-На данный момент у меня на ноуте вентиляторы крутятся так, что он порывается улететь. Давайте-ка снизим нагрузку на проц. Как заставить основной цикл исполняться не больше 50 раз в секунду? Самый наивный вариант - это что-то вроде такого кода:
+# Step 3: Let us calm down with the FPS
+At this point, my laptop's fans are spinning so hard that it's trying to fly away. Let's reduce the load on the CPU. Let us reduce the number of main loop iterations to 50 times per second. The most naive option is something like this code:
 ```cpp
     while (1) { // main game loop
         do_something();
@@ -171,7 +164,7 @@ struct FPS_Counter {
     }
 }
 ```
-Мы можем тупо вставить задержку на 20 миллисекунд в тело цикла, получив максимум 50 fps. Такой подход имеет право на жизнь, но он предполагает, что время работы `do_nothing()` пренебрежимо. А если вдруг оно будет исполняться, скажем, за 12мс? Тогда нам задержку нужно не 20, а 8, иначе сильно проседает FSP. А ведь это ещё зависит от компа... Поэтому я предлагаю следующий подход:
+We can simply insert a 20 millisecond delay into the body of the loop, thus limiting the FPS to 50 max. However, here we assume that the running time of `do_nothing()` is negligible. And what if it suddenly executes, say, in 12ms? Then we need a delay of 8, not 20, otherwise the FSP drops drastically. And it also depends on the computer... So I propose the following approach:
 ```cpp
     TimeStamp timestamp = Clock::now();
     while (1) { // main game loop
@@ -185,23 +178,23 @@ struct FPS_Counter {
     }
 }
 ```
-Мы просто храним временную метку `timestamp`, соответствующую последней отрисовке экрана, и не даём пройти внутрь цикла до тех пор, пока не истекут 20 миллисекунд. Задержка на 1мс вставлена для того, чтобы не грузить CPU на 100% пустыми проверками времени. Разумеется, в реальной игре за это время лучше делать что-нибудь полезное, считать физику, например.
+We simply store a `timestamp` corresponding to the last screen rendering, and forbid to iterate the loop until 20 milliseconds have elapsed. The 1ms delay is inserted so as not to load the CPU 100% with empty time checks. Of course, in a real game this time would be better spent to do something useful like compute physics.
 
-Итак, вот результат:
+So, here is the result:
 
 ![](https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/3.gif)
 
-# Шаг четвёртый: отрисовываем уровень
-Теперь давайте отрисуем карту уровня, [вот тут](https://github.com/ssloy/sdl2-demo/commit/5813d7d3e971b4e280419f50830b47b1187e25c0) соответствующий коммит. Я хочу видеть вот такой результат:
+# Step 4: draw the level
+Now let's draw the level, [here](https://github.com/ssloy/sdl2-demo/commit/5813d7d3e971b4e280419f50830b47b1187e25c0) the corresponding commit. I want to see a result like this:
 <img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/doc/4.png" width="640"/>
 
-Для этого я сначала нарисовал текстуру 768 x 128 пикслей, в которую у меня упаковано шесть спрайтов каменюк размером 128x128:
+To do this, I first drew a 768 x 128 texture, in which I have packed six 128x128 cobbles sprites:
 
 <img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/ground.png " width="640"/>
 
-Мой экран разбит на 192 клетки (16 по горизонтали и 12 по вертикали), и каждой клетке соответствует какая-то текстура. 
+My screen is divided into 192 cells (16 horizontally and 12 vertically), and each cell corresponds to some texture. 
 
-Я создал структуру `Map`, которая используется следующим образом в основом цикле игры:
+I created a `Map` structure, which is used as follows in the main loop:
 ```cpp
     Map map(renderer);
     while (1) { // main game loop
