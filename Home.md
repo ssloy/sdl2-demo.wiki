@@ -190,7 +190,7 @@ Now let's draw the level, [here](https://github.com/ssloy/sdl2-demo/commit/5813d
 
 To do this, I first drew a 768 x 128 texture, in which I have packed six 128x128 cobbles sprites:
 
-<img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/ground.png " width="640"/>
+<img src="https://raw.githubusercontent.com/ssloy/sdl2-demo/main/resources/ground.png" width="640"/>
 
 My screen is divided into 192 cells (16 horizontally and 12 vertically), and each cell corresponds to some texture. 
 
